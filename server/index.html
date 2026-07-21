@@ -3,15 +3,644 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>سپهر استودیو</title>
+    <title>سپهر استودیو - مشتری</title>
     <style>
-        /* استایل‌های قبلی را اینجا قرار دهید */
-        /* (برای اختصار حذف شده، اما کامل در فایل نهایی موجود است) */
+        @import url('https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .app {
+            max-width: 420px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            min-height: 750px;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            padding: 25px 20px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .content {
+            padding: 16px;
+            min-height: 550px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+
+        .welcome .icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h2 {
+            font-size: 20px;
+            color: #2d3436;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #636e72;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .menu-btn {
+            background: #f8f9fa;
+            border: none;
+            border-radius: 14px;
+            padding: 16px 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2d3436;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .menu-btn:active {
+            transform: scale(0.95);
+            background: #e9ecef;
+        }
+
+        .menu-btn .emoji {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.2s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #6c5ce7;
+            outline: none;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        .btn-success {
+            background: #00b894;
+            color: white;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #6c5ce7;
+            border: 2px solid #6c5ce7;
+            margin-top: 10px;
+        }
+
+        .price-box {
+            background: #f8f9fa;
+            border-radius: 14px;
+            padding: 14px;
+            margin: 14px 0;
+            text-align: center;
+            border-right: 4px solid #6c5ce7;
+        }
+
+        .price-box .service {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3436;
+        }
+
+        .price-box .price {
+            font-size: 18px;
+            font-weight: 900;
+            color: #6c5ce7;
+            margin-top: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .success-box .big-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .success-box h3 {
+            color: #155724;
+            font-size: 18px;
+        }
+
+        .success-box p {
+            color: #155724;
+            font-size: 14px;
+            margin-top: 6px;
+            line-height: 1.8;
+        }
+
+        .bank-info {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin: 14px 0;
+            text-align: center;
+            border: 2px solid #fdcb6e;
+            box-shadow: 0 4px 12px rgba(253, 203, 110, 0.3);
+            direction: ltr;
+        }
+
+        .bank-info .card {
+            font-size: 22px;
+            font-weight: 900;
+            color: #6c5200;
+            letter-spacing: 3px;
+            direction: ltr;
+            font-family: 'Vazir', 'Tahoma', sans-serif;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px 12px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .bank-info .name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #6c5200;
+            margin-top: 8px;
+            direction: rtl;
+        }
+
+        .bank-info .copy-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 16px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .bank-info .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .bank-info .copy-btn.copied {
+            background: #00b894;
+        }
+
+        .order-status-box {
+            background: #f8f9fa;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 14px 0;
+            border-right: 4px solid #6c5ce7;
+        }
+
+        .order-status-box .order-id {
+            font-weight: 700;
+            font-size: 14px;
+            color: #2d3436;
+        }
+
+        .order-status-box .status {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .status-pending {
+            background: #ffeaa7;
+            color: #6c5200;
+        }
+        .status-approved {
+            background: #b2dfdb;
+            color: #00695c;
+        }
+        .status-rejected {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+        .status-receipt {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .receipt-box {
+            background: #e8f4fd;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 14px 0;
+            border-right: 4px solid #3498db;
+        }
+
+        .receipt-box .upload-area {
+            border: 2px dashed #bdc3c7;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .receipt-box .upload-area:hover {
+            border-color: #6c5ce7;
+            background: #f8f9fa;
+        }
+
+        .receipt-box .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .receipt-box .upload-area .icon {
+            font-size: 32px;
+            display: block;
+        }
+
+        .receipt-box .upload-area .text {
+            font-size: 13px;
+            color: #636e72;
+            margin-top: 4px;
+        }
+
+        .receipt-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-top: 8px;
+            border: 1px solid #dfe6e9;
+        }
+
+        .receipt-preview .file-name {
+            flex: 1;
+            font-size: 13px;
+            color: #2d3436;
+        }
+
+        .receipt-preview .file-size {
+            font-size: 11px;
+            color: #b2bec3;
+        }
+
+        .admin-files-box {
+            background: #f0f4ff;
+            border-radius: 14px;
+            padding: 14px;
+            margin: 10px 0;
+            border-right: 4px solid #6c5ce7;
+        }
+
+        .admin-files-box .file-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #2d3436;
+            margin-bottom: 6px;
+        }
+
+        .admin-file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .admin-file-item .file-info {
+            flex: 1;
+        }
+
+        .admin-file-item .file-info .name {
+            font-size: 13px;
+            color: #2d3436;
+        }
+
+        .admin-file-item .file-info .desc {
+            font-size: 11px;
+            color: #636e72;
+        }
+
+        .admin-file-item .file-info .date {
+            font-size: 10px;
+            color: #b2bec3;
+        }
+
+        .admin-file-item .download-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 12px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .scroll-area {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #b2bec3;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 380px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .menu-btn {
+                padding: 12px 8px;
+                font-size: 12px;
+            }
+            .bank-info .card {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- محتوای قبلی -->
-    
+
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🌟 سپهر استودیو</h1>
+            <p>خدمات حرفه‌ای طراحی سایت</p>
+            <span class="badge">👤 کاربر</span>
+        </div>
+
+        <div class="content" id="content">
+
+            <!-- ===== صفحه خوش‌آمدگویی ===== -->
+            <div id="pageWelcome">
+                <div class="welcome">
+                    <div class="icon">🚀</div>
+                    <h2>به سپهر استودیو خوش آمدید!</h2>
+                    <p>خدمات ما را انتخاب کنید:</p>
+                </div>
+
+                <div class="menu-grid">
+                    <button class="menu-btn" onclick="selectService('سایت شخصی')">
+                        <span class="emoji">🌐</span> سایت شخصی
+                    </button>
+                    <button class="menu-btn" onclick="selectService('سایت عمومی')">
+                        <span class="emoji">🌍</span> سایت عمومی
+                    </button>
+                    <button class="menu-btn" onclick="selectService('سایت شرکتی')">
+                        <span class="emoji">🏢</span> سایت شرکتی
+                    </button>
+                    <button class="menu-btn" onclick="selectService('سایت فروشگاهی')">
+                        <span class="emoji">🛒</span> سایت فروشگاهی
+                    </button>
+                    <button class="menu-btn" onclick="selectService('سایر')">
+                        <span class="emoji">📝</span> سایر
+                    </button>
+                    <button class="menu-btn" onclick="selectService('امنیت سایت')">
+                        <span class="emoji">🔒</span> امنیت سایت
+                    </button>
+                    <button class="menu-btn" onclick="selectService('سایت ضد هک')">
+                        <span class="emoji">🛡️</span> سایت ضد هک
+                    </button>
+                    <button class="menu-btn" onclick="selectService('ربات امنیت سایت')">
+                        <span class="emoji">🤖</span> ربات امنیت سایت
+                    </button>
+                    <button class="menu-btn" onclick="selectService('کاستوم')" style="grid-column: span 2;">
+                        <span class="emoji">⚙️</span> کاستوم
+                    </button>
+                </div>
+
+                <button class="btn btn-primary" onclick="showMyOrders()" style="margin-top: 20px;">
+                    📋 مشاهده سفارشات من
+                </button>
+            </div>
+
+            <!-- ===== صفحه فرم ===== -->
+            <div id="pageForm" class="hidden">
+                <button class="btn btn-back" onclick="goHome()">← بازگشت</button>
+
+                <div class="price-box" id="priceBox">
+                    <div class="service" id="serviceName">سایت شرکتی</div>
+                    <div class="price" id="servicePrice">۸,۰۰۰,۰۰۰ تومان</div>
+                </div>
+
+                <div id="formFields">
+                    <div class="form-group">
+                        <label>📛 نام سایت:</label>
+                        <input type="text" id="fieldName" placeholder="نام سایت را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>🎯 کاربرد سایت:</label>
+                        <input type="text" id="fieldUsage" placeholder="کاربرد سایت را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>🔗 آدرس سایت:</label>
+                        <input type="text" id="fieldUrl" placeholder="آدرس سایت را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>🎨 تم سایت:</label>
+                        <input type="text" id="fieldTheme" placeholder="تم سایت را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 امنیت سایت:</label>
+                        <input type="text" id="fieldSecurity" placeholder="امنیت سایت را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>📝 توضیحات:</label>
+                        <textarea id="fieldDesc" placeholder="توضیحات تکمیلی..."></textarea>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="submitForm()">📤 ثبت درخواست</button>
+            </div>
+
+            <!-- ===== صفحه شماره تماس ===== -->
+            <div id="pageContact" class="hidden">
+                <button class="btn btn-back" onclick="goHome()">← بازگشت</button>
+
+                <div class="price-box" id="contactPriceBox">
+                    <div class="service" id="contactServiceName">امنیت سایت</div>
+                    <div class="price" id="contactServicePrice">۲,۵۰۰,۰۰۰ تومان</div>
+                </div>
+
+                <div class="form-group">
+                    <label>📱 شماره تماس:</label>
+                    <input type="tel" id="fieldContact" placeholder="مثلاً ۰۹۱۲۳۴۵۶۷۸۹">
+                </div>
+
+                <button class="btn btn-primary" onclick="submitContact()">📤 ثبت درخواست</button>
+            </div>
+
+            <!-- ===== صفحه موفقیت ===== -->
+            <div id="pageSuccess" class="hidden">
+                <div class="success-box">
+                    <div class="big-icon">✅</div>
+                    <h3>درخواست ثبت شد!</h3>
+                    <p id="successMessage">درخواست شما برای سایت شرکتی ثبت شد.</p>
+                    <p style="font-size: 13px; color: #155724; margin-top: 8px;">
+                        🆔 شماره پیگیری: <strong id="orderTrackingId">---</strong>
+                    </p>
+                </div>
+
+                <div class="bank-info">
+                    <div class="card" id="cardNumber">5022-2916-1768-0036</div>
+                    <div class="name">🏦 سپهر محسنیان</div>
+                    <button class="copy-btn" onclick="copyCardNumber()">📋 کپی شماره کارت</button>
+                </div>
+
+                <p style="text-align: center; color: #636e72; font-size: 13px; margin: 10px 0;">
+                    📎 لطفاً رسید پرداخت را ارسال نمایید
+                </p>
+
+                <div class="receipt-box">
+                    <p style="font-weight: 700; font-size: 14px;">📤 ارسال رسید پرداخت</p>
+                    <div class="upload-area" id="uploadArea" onclick="document.getElementById('receiptInput').click()">
+                        <span class="icon">📁</span>
+                        <span class="text">برای آپلود رسید کلیک کنید</span>
+                        <input type="file" id="receiptInput" accept=".jpg,.jpeg,.png,.gif,.pdf" onchange="handleReceiptUpload(event)">
+                    </div>
+                    <div id="receiptPreview" class="hidden">
+                        <div class="receipt-preview">
+                            <span>📎</span>
+                            <span class="file-name" id="receiptFileName">فایل انتخاب شد</span>
+                            <span class="file-size" id="receiptFileSize">0 KB</span>
+                            <button onclick="removeReceipt()" style="background: #ff6b6b; color: white; border: none; border-radius: 6px; padding: 4px 10px; cursor: pointer;">✕</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="submitReceipt()" style="margin-top: 8px;">
+                        📤 ارسال رسید
+                    </button>
+                </div>
+
+                <button class="btn btn-success" onclick="goHome()">🏠 بازگشت به صفحه اصلی</button>
+            </div>
+
+            <!-- ===== صفحه سفارشات من ===== -->
+            <div id="pageMyOrders" class="hidden">
+                <button class="btn btn-back" onclick="goHome()">← بازگشت</button>
+                <h3 style="font-size: 16px; margin: 12px 0; text-align: center;">📋 سفارشات من</h3>
+                <div id="myOrdersList" class="scroll-area"></div>
+            </div>
+
+        </div>
+    </div>
+
     <script>
         // =====================================================
         // 🔑 تنظیمات گیت‌هاب - توکن خود را اینجا قرار دهید
@@ -19,15 +648,14 @@
         const GITHUB_CONFIG = {
             owner: 's75577947-droid',
             repo: 'Server-for-sepehr-ai',
-            path: 'data/orders.json',
-            token: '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'  // ← توکن جدید خود را اینجا قرار دهید
+            path: 'orders.json',  // ← فایل در ریشه مخزن
+            token: 'ghp_YOUR_NEW_TOKEN_HERE'  // ← توکن جدید خود را اینجا قرار دهید
         };
         
         // =====================================================
         // 📡 توابع ارتباط با گیت‌هاب
         // =====================================================
         
-        // دریافت فایل از گیت‌هاب
         async function getOrdersFromGitHub() {
             try {
                 const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
@@ -40,7 +668,6 @@
                 
                 if (!response.ok) {
                     if (response.status === 404) {
-                        // فایل وجود ندارد، یک فایل خالی ایجاد کن
                         await createEmptyDatabase();
                         return [];
                     }
@@ -57,11 +684,10 @@
             }
         }
         
-        // ذخیره فایل در گیت‌هاب
         async function saveOrdersToGitHub(orders) {
             try {
-                // 1. دریافت SHA فایل فعلی
                 const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+                
                 const getResponse = await fetch(url, {
                     headers: {
                         'Authorization': `token ${GITHUB_CONFIG.token}`,
@@ -75,7 +701,6 @@
                     sha = data.sha;
                 }
                 
-                // 2. آپلود فایل جدید
                 const content = btoa(unescape(encodeURIComponent(JSON.stringify(orders, null, 2))));
                 const response = await fetch(url, {
                     method: 'PUT',
@@ -102,7 +727,6 @@
             }
         }
         
-        // ایجاد دیتابیس خالی
         async function createEmptyDatabase() {
             try {
                 const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
@@ -125,7 +749,7 @@
         }
         
         // =====================================================
-        // 🔄 جایگزینی توابع localStorage با GitHub
+        // 🔄 توابع اصلی
         // =====================================================
         
         async function getOrders() {
@@ -137,10 +761,84 @@
         }
         
         // =====================================================
-        // 📝 توابع اصلی برنامه (با تغییرات)
+        // 📝 کدهای اصلی برنامه
         // =====================================================
         
-        // مثال: ثبت سفارش جدید
+        const PRICES = {
+            'سایت شخصی': '۵,۰۰۰,۰۰۰ تومان',
+            'سایت عمومی': '۶,۵۰۰,۰۰۰ تومان',
+            'سایت شرکتی': '۸,۰۰۰,۰۰۰ تومان',
+            'سایت فروشگاهی': '۱۲,۰۰۰,۰۰۰ تومان',
+            'سایر': 'پس از بررسی قیمت اعلام می‌شود',
+            'امنیت سایت': '۲,۵۰۰,۰۰۰ تومان',
+            'سایت ضد هک': '۴,۰۰۰,۰۰۰ تومان',
+            'ربات امنیت سایت': '۳,۰۰۰,۰۰۰ تومان',
+            'کاستوم': 'قیمت پس از بررسی اعلام می‌شود'
+        };
+        
+        const SECURITY_SERVICES = ['امنیت سایت', 'سایت ضد هک', 'ربات امنیت سایت'];
+        let selectedService = '';
+        let currentOrderId = null;
+        let selectedReceiptFile = null;
+        
+        function showPage(pageId) {
+            document.querySelectorAll('#content > div').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+        
+        function goHome() {
+            showPage('pageWelcome');
+            selectedService = '';
+            selectedReceiptFile = null;
+            document.getElementById('receiptInput').value = '';
+            document.getElementById('receiptPreview').classList.add('hidden');
+        }
+        
+        function copyCardNumber() {
+            const cardNumber = document.getElementById('cardNumber').textContent;
+            navigator.clipboard.writeText(cardNumber).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ کپی شد!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 کپی شماره کارت';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                const range = document.createRange();
+                range.selectNode(document.getElementById('cardNumber'));
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                window.getSelection().removeAllRanges();
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ کپی شد!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 کپی شماره کارت';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        function selectService(service) {
+            selectedService = service;
+            const price = PRICES[service] || 'نامشخص';
+            
+            if (SECURITY_SERVICES.includes(service)) {
+                document.getElementById('contactServiceName').textContent = service;
+                document.getElementById('contactServicePrice').textContent = price;
+                showPage('pageContact');
+                return;
+            }
+            
+            document.getElementById('serviceName').textContent = service;
+            document.getElementById('servicePrice').textContent = price;
+            showPage('pageForm');
+        }
+        
         async function createOrder(service, details) {
             const orders = await getOrders();
             const newOrder = {
@@ -159,36 +857,216 @@
             return newOrder;
         }
         
-        // مثال: تایید سفارش
-        async function approveOrder(id) {
-            const orders = await getOrders();
-            const order = orders.find(o => o.id === id);
-            if (order) {
-                order.status = 'approved';
-                await saveOrders(orders);
-                return true;
+        async function submitForm() {
+            const name = document.getElementById('fieldName').value.trim();
+            const usage = document.getElementById('fieldUsage').value.trim();
+            const url = document.getElementById('fieldUrl').value.trim();
+            const theme = document.getElementById('fieldTheme').value.trim();
+            const security = document.getElementById('fieldSecurity').value.trim();
+            const desc = document.getElementById('fieldDesc').value.trim();
+            
+            if (!name || !usage || !url || !theme || !security || !desc) {
+                alert('❌ لطفاً تمام فیلدها را پر کنید!');
+                return;
             }
-            return false;
+            
+            const details = `نام: ${name}\nکاربرد: ${usage}\nآدرس: ${url}\nتم: ${theme}\nامنیت: ${security}\nتوضیحات: ${desc}`;
+            
+            try {
+                const newOrder = await createOrder(selectedService, details);
+                currentOrderId = newOrder.id;
+                document.getElementById('successMessage').textContent = `درخواست شما برای "${selectedService}" ثبت شد.`;
+                document.getElementById('orderTrackingId').textContent = newOrder.id;
+                
+                document.getElementById('fieldName').value = '';
+                document.getElementById('fieldUsage').value = '';
+                document.getElementById('fieldUrl').value = '';
+                document.getElementById('fieldTheme').value = '';
+                document.getElementById('fieldSecurity').value = '';
+                document.getElementById('fieldDesc').value = '';
+                
+                showPage('pageSuccess');
+            } catch (error) {
+                alert('❌ خطا در ثبت سفارش!');
+                console.error(error);
+            }
         }
         
-        // مثال: رد سفارش
-        async function rejectOrder(id, reason) {
-            const orders = await getOrders();
-            const order = orders.find(o => o.id === id);
-            if (order) {
-                order.status = 'rejected';
-                order.reason = reason;
-                await saveOrders(orders);
-                return true;
+        async function submitContact() {
+            const contact = document.getElementById('fieldContact').value.trim();
+            
+            if (!contact) {
+                alert('❌ لطفاً شماره تماس را وارد کنید!');
+                return;
             }
-            return false;
+            
+            if (!/^0\d{10}$/.test(contact)) {
+                alert('❌ شماره تماس باید با ۰ شروع شود و ۱۱ رقم باشد!');
+                return;
+            }
+            
+            try {
+                const newOrder = await createOrder(selectedService, `شماره تماس: ${contact}`);
+                currentOrderId = newOrder.id;
+                document.getElementById('successMessage').textContent = `درخواست شما برای "${selectedService}" ثبت شد.`;
+                document.getElementById('orderTrackingId').textContent = newOrder.id;
+                document.getElementById('fieldContact').value = '';
+                showPage('pageSuccess');
+            } catch (error) {
+                alert('❌ خطا در ثبت سفارش!');
+                console.error(error);
+            }
+        }
+        
+        function handleReceiptUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'];
+            if (!validTypes.includes(file.type)) {
+                alert('❌ فقط فایل‌های تصویری (JPG, PNG, GIF) و PDF مجاز هستند!');
+                document.getElementById('receiptInput').value = '';
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('❌ حجم فایل نباید بیشتر از 5 مگابایت باشد!');
+                document.getElementById('receiptInput').value = '';
+                return;
+            }
+            
+            selectedReceiptFile = file;
+            document.getElementById('receiptFileName').textContent = file.name;
+            document.getElementById('receiptFileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+            document.getElementById('receiptPreview').classList.remove('hidden');
+        }
+        
+        function removeReceipt() {
+            selectedReceiptFile = null;
+            document.getElementById('receiptInput').value = '';
+            document.getElementById('receiptPreview').classList.add('hidden');
+        }
+        
+        async function submitReceipt() {
+            if (!selectedReceiptFile) {
+                alert('❌ لطفاً ابتدا یک فایل رسید انتخاب کنید!');
+                return;
+            }
+            
+            if (!currentOrderId) {
+                alert('❌ خطا: شماره سفارش یافت نشد!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const orders = await getOrders();
+                    const orderIndex = orders.findIndex(o => o.id === currentOrderId);
+                    
+                    if (orderIndex === -1) {
+                        alert('❌ سفارش یافت نشد!');
+                        return;
+                    }
+                    
+                    orders[orderIndex].receipt = e.target.result;
+                    orders[orderIndex].receiptDate = new Date().toLocaleString('fa-IR');
+                    orders[orderIndex].receiptName = selectedReceiptFile.name;
+                    orders[orderIndex].status = 'receipt_sent';
+                    await saveOrders(orders);
+                    
+                    alert('✅ رسید با موفقیت ارسال شد!');
+                    removeReceipt();
+                    goHome();
+                } catch (error) {
+                    alert('❌ خطا در ارسال رسید!');
+                    console.error(error);
+                }
+            };
+            reader.readAsDataURL(selectedReceiptFile);
+        }
+        
+        async function showMyOrders() {
+            try {
+                const orders = await getOrders();
+                const list = document.getElementById('myOrdersList');
+                
+                if (orders.length === 0) {
+                    list.innerHTML = '<p class="empty-msg">📭 هنوز سفارشی ثبت نکرده‌اید</p>';
+                } else {
+                    list.innerHTML = orders.map(order => renderUserOrder(order)).join('');
+                }
+                
+                showPage('pageMyOrders');
+            } catch (error) {
+                alert('❌ خطا در دریافت سفارشات!');
+                console.error(error);
+            }
+        }
+        
+        function renderUserOrder(order) {
+            const statusMap = {
+                'pending': { class: 'status-pending', text: '⏳ در انتظار تایید' },
+                'approved': { class: 'status-approved', text: '✅ تایید شده' },
+                'rejected': { class: 'status-rejected', text: '❌ رد شده' },
+                'receipt_sent': { class: 'status-receipt', text: '📤 رسید ارسال شده' }
+            };
+            
+            const status = statusMap[order.status] || statusMap['pending'];
+            let receiptInfo = '';
+            if (order.receipt) {
+                receiptInfo = `
+                    <div style="background: #e8f4fd; padding: 8px 12px; border-radius: 8px; margin-top: 6px; font-size: 12px;">
+                        📎 رسید ارسال شده در ${order.receiptDate || 'تاریخ نامشخص'}
+                        ${order.receiptName ? ` (${order.receiptName})` : ''}
+                    </div>
+                `;
+            }
+            
+            let adminFilesHtml = '';
+            if (order.adminFiles && order.adminFiles.length > 0) {
+                adminFilesHtml = `
+                    <div class="admin-files-box">
+                        <div class="file-title">📁 فایل‌های ارسال شده از طرف ادمین:</div>
+                        ${order.adminFiles.map((file, index) => `
+                            <div class="admin-file-item">
+                                <div class="file-info">
+                                    <div class="name">📎 ${file.name}</div>
+                                    ${file.description ? `<div class="desc">${file.description}</div>` : ''}
+                                    <div class="date">${file.date || ''}</div>
+                                </div>
+                                <button class="download-btn" onclick="downloadAdminFile(${order.id}, ${index})">دانلود</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="order-status-box" style="border-right-color: ${order.status === 'approved' ? '#00b894' : order.status === 'rejected' ? '#ff6b6b' : '#fdcb6e'};">
+                    <div class="order-id">🆔 سفارش #${order.id}</div>
+                    <div style="font-size: 14px; color: #636e72;">📌 ${order.service}</div>
+                    <div style="font-size: 12px; color: #2d3436; background: white; padding: 8px; border-radius: 8px; margin: 6px 0; white-space: pre-wrap; word-break: break-word;">${order.details}</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                        <span class="status ${status.class}">${status.text}</span>
+                        <span style="font-size: 11px; color: #b2bec3;">⏰ ${order.date}</span>
+                    </div>
+                    ${order.status === 'rejected' && order.reason ? `<div style="background: #ffeaa7; padding: 8px 12px; border-radius: 8px; margin-top: 6px; font-size: 12px; color: #6c5200;">📝 دلیل: ${order.reason}</div>` : ''}
+                    ${receiptInfo}
+                    ${adminFilesHtml}
+                </div>
+            `;
+        }
+        
+        function downloadAdminFile(orderId, fileIndex) {
+            // این تابع بعداً تکمیل می‌شود
+            alert('📥 دانلود فایل...');
         }
         
         // =====================================================
         // 🚀 راه‌اندازی اولیه
         // =====================================================
         
-        // تست اتصال به گیت‌هاب
         async function testConnection() {
             try {
                 const orders = await getOrders();
@@ -201,46 +1079,11 @@
             }
         }
         
-        // اجرای تست هنگام بارگذاری
         document.addEventListener('DOMContentLoaded', function() {
+            goHome();
             testConnection();
         });
-        
-        // کدهای قبلی برنامه را اینجا قرار دهید
-        // (PRICES, SECURITY_SERVICES, selectService, submitForm, و ...)
-        // با این تفاوت که توابع از async/await استفاده می‌کنند
-        
-        // =====================================================
-        // 📌 نمونه: تابع ثبت سفارش با GitHub
-        // =====================================================
-        
-        // این تابع را جایگزین تابع قبلی کنید
-        async function submitForm() {
-            const name = document.getElementById('fieldName').value.trim();
-            const usage = document.getElementById('fieldUsage').value.trim();
-            const url = document.getElementById('fieldUrl').value.trim();
-            const theme = document.getElementById('fieldTheme').value.trim();
-            const security = document.getElementById('fieldSecurity').value.trim();
-            const desc = document.getElementById('fieldDesc').value.trim();
-
-            if (!name || !usage || !url || !theme || !security || !desc) {
-                alert('❌ لطفاً تمام فیلدها را پر کنید!');
-                return;
-            }
-
-            const details = `نام: ${name}\nکاربرد: ${usage}\nآدرس: ${url}\nتم: ${theme}\nامنیت: ${security}\nتوضیحات: ${desc}`;
-            
-            try {
-                const newOrder = await createOrder(selectedService, details);
-                alert('✅ سفارش با موفقیت ثبت شد! شماره پیگیری: ' + newOrder.id);
-                goHome();
-            } catch (error) {
-                alert('❌ خطا در ثبت سفارش!');
-                console.error(error);
-            }
-        }
-        
-        // سایر توابع را به همین شکل به async/await تبدیل کنید...
     </script>
+
 </body>
-</html>
+                        </html>
