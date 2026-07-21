@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سپهر استودیو</title>
+    <style>
+        /* استایل‌های قبلی را اینجا قرار دهید */
+        /* (برای اختصار حذف شده، اما کامل در فایل نهایی موجود است) */
+    </style>
+</head>
+<body>
+    <!-- محتوای قبلی -->
+    
+    <script>
+        // =====================================================
+        // 🔑 تنظیمات گیت‌هاب - توکن خود را اینجا قرار دهید
+        // =====================================================
+        const GITHUB_CONFIG = {
+            owner: 's75577947-droid',
+            repo: 'Server-for-sepehr-ai',
+            path: 'data/orders.json',
+            token: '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'  // ← توکن جدید خود را اینجا قرار دهید
+        };
+        
+        // =====================================================
+        // 📡 توابع ارتباط با گیت‌هاب
+        // =====================================================
+        
+        // دریافت فایل از گیت‌هاب
+        async function getOrdersFromGitHub() {
+            try {
+                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `token ${GITHUB_CONFIG.token}`,
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        // فایل وجود ندارد، یک فایل خالی ایجاد کن
+                        await createEmptyDatabase();
+                        return [];
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const content = atob(data.content);
+                return JSON.parse(content);
+            } catch (error) {
+                console.error('❌ خطا در خواندن از گیت‌هاب:', error);
+                alert('❌ خطا در اتصال به گیت‌هاب!');
+                return [];
+            }
+        }
+        
+        // ذخیره فایل در گیت‌هاب
+        async function saveOrdersToGitHub(orders) {
+            try {
+                // 1. دریافت SHA فایل فعلی
+                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+                const getResponse = await fetch(url, {
+                    headers: {
+                        'Authorization': `token ${GITHUB_CONFIG.token}`,
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+                
+                let sha = null;
+                if (getResponse.ok) {
+                    const data = await getResponse.json();
+                    sha = data.sha;
+                }
+                
+                // 2. آپلود فایل جدید
+                const content = btoa(unescape(encodeURIComponent(JSON.stringify(orders, null, 2))));
+                const response = await fetch(url, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${GITHUB_CONFIG.token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `به‌روزرسانی سفارشات - ${new Date().toLocaleString('fa-IR')}`,
+                        content: content,
+                        sha: sha
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('❌ خطا در ذخیره در گیت‌هاب:', error);
+                alert('❌ خطا در ذخیره اطلاعات در گیت‌هاب!');
+                return null;
+            }
+        }
+        
+        // ایجاد دیتابیس خالی
+        async function createEmptyDatabase() {
+            try {
+                const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+                const response = await fetch(url, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${GITHUB_CONFIG.token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: 'ایجاد دیتابیس اولیه',
+                        content: btoa('[]')
+                    })
+                });
+                return response.ok;
+            } catch (error) {
+                console.error('❌ خطا در ایجاد دیتابیس:', error);
+                return false;
+            }
+        }
+        
+        // =====================================================
+        // 🔄 جایگزینی توابع localStorage با GitHub
+        // =====================================================
+        
+        async function getOrders() {
+            return await getOrdersFromGitHub();
+        }
+        
+        async function saveOrders(orders) {
+            return await saveOrdersToGitHub(orders);
+        }
+        
+        // =====================================================
+        // 📝 توابع اصلی برنامه (با تغییرات)
+        // =====================================================
+        
+        // مثال: ثبت سفارش جدید
+        async function createOrder(service, details) {
+            const orders = await getOrders();
+            const newOrder = {
+                id: Date.now(),
+                service: service,
+                details: details,
+                status: 'pending',
+                date: new Date().toLocaleString('fa-IR'),
+                userId: 'user_' + Date.now(),
+                receipt: null,
+                receiptDate: null,
+                adminFiles: []
+            };
+            orders.push(newOrder);
+            await saveOrders(orders);
+            return newOrder;
+        }
+        
+        // مثال: تایید سفارش
+        async function approveOrder(id) {
+            const orders = await getOrders();
+            const order = orders.find(o => o.id === id);
+            if (order) {
+                order.status = 'approved';
+                await saveOrders(orders);
+                return true;
+            }
+            return false;
+        }
+        
+        // مثال: رد سفارش
+        async function rejectOrder(id, reason) {
+            const orders = await getOrders();
+            const order = orders.find(o => o.id === id);
+            if (order) {
+                order.status = 'rejected';
+                order.reason = reason;
+                await saveOrders(orders);
+                return true;
+            }
+            return false;
+        }
+        
+        // =====================================================
+        // 🚀 راه‌اندازی اولیه
+        // =====================================================
+        
+        // تست اتصال به گیت‌هاب
+        async function testConnection() {
+            try {
+                const orders = await getOrders();
+                console.log('✅ اتصال به گیت‌هاب برقرار شد!', orders.length, 'سفارش');
+                return true;
+            } catch (error) {
+                console.error('❌ خطا در اتصال:', error);
+                alert('❌ خطا در اتصال به گیت‌هاب! توکن را بررسی کنید.');
+                return false;
+            }
+        }
+        
+        // اجرای تست هنگام بارگذاری
+        document.addEventListener('DOMContentLoaded', function() {
+            testConnection();
+        });
+        
+        // کدهای قبلی برنامه را اینجا قرار دهید
+        // (PRICES, SECURITY_SERVICES, selectService, submitForm, و ...)
+        // با این تفاوت که توابع از async/await استفاده می‌کنند
+        
+        // =====================================================
+        // 📌 نمونه: تابع ثبت سفارش با GitHub
+        // =====================================================
+        
+        // این تابع را جایگزین تابع قبلی کنید
+        async function submitForm() {
+            const name = document.getElementById('fieldName').value.trim();
+            const usage = document.getElementById('fieldUsage').value.trim();
+            const url = document.getElementById('fieldUrl').value.trim();
+            const theme = document.getElementById('fieldTheme').value.trim();
+            const security = document.getElementById('fieldSecurity').value.trim();
+            const desc = document.getElementById('fieldDesc').value.trim();
+
+            if (!name || !usage || !url || !theme || !security || !desc) {
+                alert('❌ لطفاً تمام فیلدها را پر کنید!');
+                return;
+            }
+
+            const details = `نام: ${name}\nکاربرد: ${usage}\nآدرس: ${url}\nتم: ${theme}\nامنیت: ${security}\nتوضیحات: ${desc}`;
+            
+            try {
+                const newOrder = await createOrder(selectedService, details);
+                alert('✅ سفارش با موفقیت ثبت شد! شماره پیگیری: ' + newOrder.id);
+                goHome();
+            } catch (error) {
+                alert('❌ خطا در ثبت سفارش!');
+                console.error(error);
+            }
+        }
+        
+        // سایر توابع را به همین شکل به async/await تبدیل کنید...
+    </script>
+</body>
+</html>
